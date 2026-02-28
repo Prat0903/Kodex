@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: white;
+  font-family: nunito;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+#main {
+  height: 100%;
+  width: 100%;
+  background-color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* p{
+    font-size: 2.2vw;
+    font-weight: 600;
+} */
+
+#box {
+  height: 30%;
+  width: 15%;
+  background-color: orangered;
+  border: 1px solid white;
+  margin-bottom: 2vw;
+  position: relative;
+}
+
+#box h5 {
+  font-size: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(45%, 330%);
+}
+
+.btns {
+  margin-top: 40px;
+  width: 100%;
+  /* background-color: blue; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+#add {
+  padding: 10px 12px;
+  border-radius: 5px;
+  background-color: transparent;
+  border: 1px solid white;
+  box-shadow: 2px 2px 2px cyan;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#sub {
+  padding: 10px 12px;
+  border-radius: 5px;
+  background-color: transparent;
+  border: 1px solid white;
+  box-shadow: 2px 2px 2px ivory;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#add:hover {
+  scale: 0.85;
+}
+
+#sub:hover {
+  scale: 0.85;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+#mode {
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid cornflowerblue;
+  background-color: transparent;
+  margin-top: 5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+#mode::after {
+  content: "";
+  width: 0%;
+  height: 100%;
+  background-color: cornflowerblue;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transition: all linear 0.25s;
+}
+
+#mode:hover::after {
+  width: 100%;
+}
+
+#btn {
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid coral;
+  background-color: transparent;
+  margin-top: 5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  font-size: 15px;
+}
+
+#btn::after {
+  content: "";
+  width: 0%;
+  height: 100%;
+  background-color: coral;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transition: all linear 0.25s;
+}
+
+#btn:hover::after {
+  width: 100%;
+}
+
+input {
+  outline: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: black;
+  box-shadow: 2px 2px 4px whitesmoke;
+  font-size: 15px;
+}
+
+p {
+  margin-top: 20px;
+  font-size: 18px;
+}
