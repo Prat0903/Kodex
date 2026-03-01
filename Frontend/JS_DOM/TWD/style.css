@@ -1,0 +1,61 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: nunito;
+  color: white;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+#main {
+  height: 100%;
+  width: 100%;
+  background-color: #333;
+  padding: 1vw 3vw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
+  overflow-y: auto;
+}
+
+.character-card {
+  width: 47%;
+  height: 40%;
+  background-color: rgb(48, 45, 51);
+  display: flex;
+  align-items: start;
+  gap: 25px;
+  border-radius: 10px;
+  box-shadow:
+    1px 2px 3px inset rgb(137, 80, 159),
+    2px 2px 3px rgb(138, 108, 178);
+}
+
+.img-cntnr {
+  width: 50%;
+  height: 100%;
+  padding: 7px;
+}
+
+.img-cntnr > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.about {
+  width: 50%;
+  height: 100%;
+  margin-top: 40px;
+}
+
+.about > h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
