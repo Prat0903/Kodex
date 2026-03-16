@@ -103,32 +103,96 @@ const electronicProducts = [
 
 var section = document.querySelector('section')
 
+
 var allProducts = ''
 
-electronicProducts.forEach(function (elem, idx) {
+electronicProducts.forEach(function (elem, index) {
     allProducts += ` <div class="product-card">
-          <div class="img-cntnr">
-            <div class="stock">
-              ${elem.inStock ? '<h5>In Stock</h5>' : '<h5 style="background-color: rgb(221, 64, 2); border-radius: 10px;">Out of Stock</h5>'}
-            </div>
-            <img
-              src="${elem.image}"
-              alt=""
-            />
-          </div>
-          <div class="content">
-            <h4>Name: ${elem.name}</h4>
-            <h4>Category: ${elem.category}</h4>
-            <h4>Price: ₹ ${elem.price}/-</h4>
-            <h4>Rating: ${elem.rating}</h4>
-          </div>
-          <div class="btns">
-            <button id="remove">Remove</button>
-            <button id="add">Add to Cart</button>
-          </div>
-        </div>`
+    <div class="img-cntnr">
+    <div class="stock">
+    ${elem.inStock ? '<h5>In Stock</h5>' : '<h5 style="background-color: rgb(221, 64, 2); border-radius: 10px;">Out of Stock</h5>'}
+    </div>
+    <img
+    src="${elem.image}"
+    alt=""
+    />
+    </div>
+    <div class="content">
+    <h4>Name: ${elem.name}</h4>
+    <h4>Category: ${elem.category}</h4>
+    <h4>Price: ₹ ${elem.price}/-</h4>
+    <h4>Rating: ${elem.rating}</h4>
+    </div>
+    <div class="btns">
+    <button>Remove</button>
+    <button id="${index}">Add to Cart</button>
+    </div>
+    </div>`
 })
 
 section.innerHTML = allProducts
 
-console.log(allProducts);
+var cartsProduct = []
+
+var cartScreen = document.querySelector('.cart-screen')
+var homeBtn = document.querySelector('#home')
+var cartBtn = document.querySelector('#cart')
+
+function renderCart(){
+    var cartsUI = ''
+
+cartsProduct.forEach(function(elem,index){
+    cartsUI += `<div class="product-card">
+    <div class="img-cntnr">
+    <div class="stock">
+    ${elem.inStock ? '<h5>In Stock</h5>' : '<h5 style="background-color: rgb(221, 64, 2); border-radius: 10px;">Out of Stock</h5>'}
+    </div>
+    <img
+    src="${elem.image}"
+    alt=""
+    />
+    </div>
+    <div class="content">
+    <h4>Name: ${elem.name}</h4>
+    <h4>Category: ${elem.category}</h4>
+    <h4>Price: ₹ ${elem.price}/-</h4>
+    <h4>Rating: ${elem.rating}</h4>
+    </div>
+    <div class="btns">
+    <button onclick="removeFromCart(${index})">Remove</button>
+    </div>
+    </div>`
+  })
+
+cartScreen.innerHTML = cartsUI
+}
+
+section.addEventListener('click', function(dets){
+    if(!dets.target.id){
+        return
+    }
+    
+    let clickedCard = electronicProducts.find(function(elem,index){
+        return index == dets.target.id
+    })
+    
+    cartsProduct.push(clickedCard)
+    renderCart()
+    // alert('item added to cart')
+})      
+        
+cartBtn.addEventListener('click', function(){
+    cartScreen.style.display = 'flex'
+})
+        
+homeBtn.addEventListener('click', function(){
+    cartScreen.style.display = 'none'
+})
+
+function removeFromCart(id){
+    let removedItem = cartsProduct.filter(function(elem,index){
+        return index !== id
+    })
+    cartsProduct = removedItem
+    renderCart()
+}
