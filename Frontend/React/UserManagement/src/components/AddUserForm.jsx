@@ -1,0 +1,112 @@
+import React from "react";
+import { useForm } from "react-hook-form";
+
+const AddUserForm = () => {
+  let {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
+  console.log(errors);
+
+  let handleFormSubmit = (data) => {
+    console.log(data);
+    reset();
+  };
+
+  return (
+    <div className="h-[90%] flex flex-col items-center justify-center gap-4">
+      <h1 className="text-3xl font-bold">Add a User</h1>
+
+      <form
+        onSubmit={handleSubmit(handleFormSubmit)}
+        className="border border-gray-200 p-3 rounded-lg flex flex-col gap-5 w-[23%] shadow-2xl shadow-gray-100/30"
+        action=""
+      >
+        <input
+          {...register("name", { required: "Employee name is required!!" })}
+          className="border p-2 rounded-lg outline-none text-lg"
+          type="text"
+          placeholder="Employee Name"
+        />
+        {errors.name && (
+          <h4 className="text-red-500 font-semibold">{errors.name.message}</h4>
+        )}
+        <input
+          {...register("email", { required: "Employee email is required!!" })}
+          className="border p-2 rounded-lg outline-none text-lg"
+          type="email"
+          placeholder="Employee Email"
+        />
+        {errors.email && (
+          <h4 className="text-red-500 font-semibold">{errors.email.message}</h4>
+        )}
+        <input
+          {...register("mobile", {
+            required: "Employee mobile is required!!",
+            min: {
+              value: 10,
+              message: "Minimum 10 digits required",
+            },
+            max: {
+              value: 10,
+              message: '"Maximum 10 digits allowed",',
+            },
+          })}
+          className="border p-2 rounded-lg outline-none text-lg"
+          type="number"
+          placeholder="Employee Mobile"
+        />
+        {errors.mobile && (
+          <h4 className="text-red-500 font-semibold">
+            {errors.mobile.message}
+          </h4>
+        )}
+        <input
+          {...register("designation", {
+            required: "Employee designation is required!!",
+          })}
+          className="border p-2 rounded-lg outline-none text-lg"
+          type="text"
+          placeholder="Employee Designation"
+        />
+        {errors.designation && (
+          <h4 className="text-red-500 font-semibold">
+            {errors.designation.message}
+          </h4>
+        )}
+        <input
+          {...register("emp_id", { required: "Employee ID is required!!" })}
+          className="border p-2 rounded-lg outline-none text-lg"
+          type="text"
+          placeholder="Employee ID"
+        />
+        {errors.emp_id && (
+          <h4 className="text-red-500 font-semibold">
+            {errors.emp_id.message}
+          </h4>
+        )}
+        <div className="flex justify-center gap-10">
+          <div className="flex gap-2">
+            <p className="font-semibold">Manager</p>
+            <input {...register("role")} type="radio" value="manager" />
+          </div>
+          <div className="flex gap-2">
+            <p className="font-semibold">Employee</p>
+            <input {...register("role")} type="radio" value="employee" />
+          </div>
+        </div>
+        {errors.role && (
+          <h4 className="text-red-500 font-semibold">{errors.role.message}</h4>
+        )}
+        <button className="px-2 py-1 bg-blue-500 rounded-lg w-[40%] m-auto">
+          Add User
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default AddUserForm;
