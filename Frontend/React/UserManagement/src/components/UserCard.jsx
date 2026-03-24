@@ -1,6 +1,6 @@
 import React from "react";
 
-const UserCard = () => {
+const UserCard = ({ user }) => {
   return (
     <div className="h-[70%] w-[15%] bg-[#202020af] p-2 rounded-lg border border-gray-300 shadow-xl shadow-gray-200/30">
       <div className="h-[58%] w-full flex items-center justify-center">
@@ -11,12 +11,12 @@ const UserCard = () => {
         />
       </div>
       <div className="flex flex-col justify-center items-center mt-2">
-        <p className="text-md font-semibold">Phool Kumari</p>
-        <p className="text-md font-semibold">phoolkumari@fool.com</p>
-        <p className="text-md font-semibold">Developer</p>
-        <p className="text-md font-semibold">EmpID</p>
+        <p className="text-md font-semibold">{user.name}</p>
+        <p className="text-md font-semibold">{user.email}</p>
+        <p className="text-md font-semibold">{user.designation}</p>
+        <p className="text-md font-semibold">{user.emp_id}</p>
       </div>
-      <div className="flex gap-2 mt-3 items-center justify-between">
+      <div className="flex gap-2 mt-3 items-center justify-between px-3 py-2">
         <button className="px-4 py-2 text-sm bg-amber-400 border border-amber-600 rounded-lg cursor-pointer font-semibold">
           Update
         </button>

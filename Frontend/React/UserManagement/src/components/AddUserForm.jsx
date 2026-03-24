@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 
-const AddUserForm = () => {
+const AddUserForm = ({ setUsers, setToggle }) => {
   let {
     register,
     handleSubmit,
@@ -9,10 +9,9 @@ const AddUserForm = () => {
     formState: { errors },
   } = useForm();
 
-  console.log(errors);
-
   let handleFormSubmit = (data) => {
-    console.log(data);
+    setUsers((prev) => [...prev, data]);
+    setToggle((prev) => !prev);
     reset();
   };
 
@@ -22,8 +21,7 @@ const AddUserForm = () => {
 
       <form
         onSubmit={handleSubmit(handleFormSubmit)}
-        className="border border-gray-200 p-3 rounded-lg flex flex-col gap-5 w-[23%] shadow-2xl shadow-gray-100/30"
-        action=""
+        className="border border-gray-200 p-3 rounded-lg flex flex-col gap-5 w-[25%] shadow-2xl shadow-gray-100/30"
       >
         <input
           {...register("name", { required: "Employee name is required!!" })}
@@ -32,7 +30,9 @@ const AddUserForm = () => {
           placeholder="Employee Name"
         />
         {errors.name && (
-          <h4 className="text-red-500 font-semibold">{errors.name.message}</h4>
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
+            {errors.name.message}
+          </h4>
         )}
         <input
           {...register("email", { required: "Employee email is required!!" })}
@@ -41,18 +41,20 @@ const AddUserForm = () => {
           placeholder="Employee Email"
         />
         {errors.email && (
-          <h4 className="text-red-500 font-semibold">{errors.email.message}</h4>
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
+            {errors.email.message}
+          </h4>
         )}
         <input
           {...register("mobile", {
             required: "Employee mobile is required!!",
-            min: {
+            minLength: {
               value: 10,
               message: "Minimum 10 digits required",
             },
-            max: {
+            maxLength: {
               value: 10,
-              message: '"Maximum 10 digits allowed",',
+              message: "Maximum 10 digits allowed",
             },
           })}
           className="border p-2 rounded-lg outline-none text-lg"
@@ -60,7 +62,7 @@ const AddUserForm = () => {
           placeholder="Employee Mobile"
         />
         {errors.mobile && (
-          <h4 className="text-red-500 font-semibold">
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
             {errors.mobile.message}
           </h4>
         )}
@@ -73,7 +75,7 @@ const AddUserForm = () => {
           placeholder="Employee Designation"
         />
         {errors.designation && (
-          <h4 className="text-red-500 font-semibold">
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
             {errors.designation.message}
           </h4>
         )}
@@ -84,14 +86,18 @@ const AddUserForm = () => {
           placeholder="Employee ID"
         />
         {errors.emp_id && (
-          <h4 className="text-red-500 font-semibold">
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
             {errors.emp_id.message}
           </h4>
         )}
         <div className="flex justify-center gap-10">
           <div className="flex gap-2">
             <p className="font-semibold">Manager</p>
-            <input {...register("role")} type="radio" value="manager" />
+            <input
+              {...register("role", { required: "Please select a role." })}
+              type="radio"
+              value="manager"
+            />
           </div>
           <div className="flex gap-2">
             <p className="font-semibold">Employee</p>
@@ -99,7 +105,9 @@ const AddUserForm = () => {
           </div>
         </div>
         {errors.role && (
-          <h4 className="text-red-500 font-semibold">{errors.role.message}</h4>
+          <h4 className="text-red-500 font-semibold -mt-3 -mb-2">
+            {errors.role.message}
+          </h4>
         )}
         <button className="px-2 py-1 bg-blue-500 rounded-lg w-[40%] m-auto">
           Add User
