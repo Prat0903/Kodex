@@ -1,16 +1,29 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { nanoid } from "nanoid";
 
-const AddUserForm = ({ setUsers, setToggle }) => {
+const AddUserForm = ({ setUsers, setToggle, editUser, setEditUser }) => {
   let {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm();
+    formState: { errors, isValid },
+  } = useForm({
+    mode: "onChange",
+    defaultValues: editUser,
+  });
 
   let handleFormSubmit = (data) => {
-    setUsers((prev) => [...prev, data]);
+    if (editUser) {
+      setUsers((prev) => {
+        return prev.map((elem) => {
+          return elem.id === editUser.id ? { ...elem, ...data } : elem;
+        });
+      });
+      setEditUser(null);
+    } else {
+      setUsers((prev) => [...prev, { ...data, id: nanoid() }]);
+    }
     setToggle((prev) => !prev);
     reset();
   };
@@ -109,7 +122,10 @@ const AddUserForm = ({ setUsers, setToggle }) => {
             {errors.role.message}
           </h4>
         )}
-        <button className="px-2 py-1 bg-blue-500 rounded-lg w-[40%] m-auto">
+        <button
+          disabled={!isValid}
+          className={`${!isValid ? "bg-gray-400" : "bg-blue-500"} px-2 py-1 rounded-lg w-[40%] m-auto`}
+        >
           Add User
         </button>
       </form>
