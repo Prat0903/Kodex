@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { nanoid } from "nanoid";
 
-const AddUserForm = ({ setUsers, setToggle, editUser, setEditUser }) => {
+const AddUserForm = ({ setUsers, setToggle, editUser, setEditUser, users }) => {
   let {
     register,
     handleSubmit,
@@ -16,13 +16,17 @@ const AddUserForm = ({ setUsers, setToggle, editUser, setEditUser }) => {
   let handleFormSubmit = (data) => {
     if (editUser) {
       setUsers((prev) => {
-        return prev.map((elem) => {
+        let updatedUsers = prev.map((elem) => {
           return elem.id === editUser.id ? { ...elem, ...data } : elem;
         });
+        localStorage.setItem("users", JSON.stringify(updatedUsers));
+        return updatedUsers;
       });
       setEditUser(null);
     } else {
-      setUsers((prev) => [...prev, { ...data, id: nanoid() }]);
+      let userArr = [...users, { ...data, id: nanoid() }];
+      setUsers(userArr);
+      localStorage.setItem("users", JSON.stringify(userArr));
     }
     setToggle((prev) => !prev);
     reset();
