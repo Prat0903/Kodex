@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { SessionContext } from "../context/SessionContext";
 
 const SessionForm = () => {
+  let sessionData = useContext(SessionContext);
+
   let {
     register,
     handleSubmit,
@@ -12,7 +15,7 @@ const SessionForm = () => {
   });
 
   let handleFormSubmit = (data) => {
-    console.log(data);
+    sessionData.setSessions({ ...sessionData.sessions, data });
     reset();
   };
 
