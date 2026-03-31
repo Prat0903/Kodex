@@ -1,8 +1,9 @@
 import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { nanoid } from "nanoid";
 import { SessionContext } from "../context/SessionContext";
 
-const SessionForm = () => {
+const SessionForm = ({ setToggle }) => {
   let sessionData = useContext(SessionContext);
 
   let {
@@ -15,13 +16,23 @@ const SessionForm = () => {
   });
 
   let handleFormSubmit = (data) => {
-    sessionData.setSessions({ ...sessionData.sessions, data });
+    sessionData.setSessions([
+      ...sessionData.sessions,
+      { ...data, id: nanoid() },
+    ]);
+    setToggle((prev) => !prev);
     reset();
   };
 
   return (
-    <div className="h-screen p-5 flex flex-col items-center justify-center gap-8">
+    <div className="h-screen p-5 flex flex-col items-center justify-center gap-8 relative">
       <h1 className="text-5xl">Session Form</h1>
+      <button
+        onClick={() => setToggle((prev) => !prev)}
+        className="px-5 py-1 bg-blue-500 rounded-lg text-lg cursor-pointer absolute top-6 right-20"
+      >
+        View List
+      </button>
 
       <form
         onSubmit={handleSubmit(handleFormSubmit)}
@@ -57,8 +68,8 @@ const SessionForm = () => {
           <option className="text-black" value="OS">
             OS
           </option>
-          <option className="text-black" value="Database">
-            Database
+          <option className="text-black" value="Networking">
+            Networking
           </option>
         </select>
         {errors.subject && (
