@@ -16,7 +16,14 @@ const SessionCard = ({ session }) => {
           Duration: <span className="text-xl ">{session.duration} minutes</span>
         </h4>
         <h4 className="text-lg">
-          Priority: <span className="text-xl ">{session.priority}</span>
+          Priority:{" "}
+          {session.priority === "High" ? (
+            <span className="text-xl text-red-500">{session.priority}</span>
+          ) : session.priority === "Medium" ? (
+            <span className="text-xl text-orange-500">{session.priority}</span>
+          ) : (
+            <span className="text-xl text-green-500">{session.priority}</span>
+          )}
         </h4>
         <h4 className="text-lg">
           Deadline: <span className="text-xl ">{session.date}</span>
