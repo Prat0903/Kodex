@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router";
 import Home from "../screens/Home";
 import Cart from "../screens/Cart";
 import ProductDetail from "../screens/ProductDetail";
+import MoreDetail from "../components/MoreDetail";
 
 const AppRoutes = () => {
   return (
@@ -10,7 +11,9 @@ const AppRoutes = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/product/:id" element={<ProductDetail />}>
+          <Route path="more" element={<MoreDetail />} />
+        </Route>
       </Routes>
     </div>
   );
