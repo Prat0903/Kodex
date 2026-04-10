@@ -3,12 +3,17 @@ import { useNavigate } from "react-router";
 import { CartContext } from "../context/CartContext";
 
 const ProductCard = ({ product }) => {
-//   console.log("rendering...");
+  //   console.log("rendering...");
   let navigate = useNavigate();
 
   let { setCartItems, cartItems } = useContext(CartContext);
 
   let isInCart = cartItems.find((item) => item.id === product.id);
+
+  let handleCart = () => {
+    setCartItems((prev) => [...prev, product]);
+    alert("Product added to cart");
+  };
 
   return (
     <div className="h-[50vh] border border-white rounded overflow-hidden px-3">
@@ -38,10 +43,7 @@ const ProductCard = ({ product }) => {
           </div>
         ) : (
           <button
-            onClick={() => {
-              setCartItems((prev) => [...prev, product]);
-              alert("Product added to cart");
-            }}
+            onClick={handleCart}
             className="px-3 py-1 border border-amber-500 rounded-lg cursor-pointer text-lg"
           >
             Add to Cart
