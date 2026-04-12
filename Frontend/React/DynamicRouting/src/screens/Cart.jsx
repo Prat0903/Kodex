@@ -7,7 +7,16 @@ const Cart = () => {
   return (
     <div className="grid grid-cols-5 gap-5">
       {cartItems.map((item) => {
-        return <ProductCard key={item.id} product={item} />;
+        let productInCart = cartItems.find(
+          (cartProduct) => cartProduct.id === item.id,
+        );
+        return (
+          <ProductCard
+            key={item.id}
+            product={item}
+            quantity={productInCart?.quantity}
+          />
+        );
       })}
     </div>
   );

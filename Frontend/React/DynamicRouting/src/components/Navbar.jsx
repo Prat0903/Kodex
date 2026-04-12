@@ -1,9 +1,12 @@
 import React, { useContext } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { CartContext } from "../context/CartContext";
 
 const Navbar = () => {
   let { cartLength } = useContext(CartContext);
+
+  let navigate = useNavigate();
+
   return (
     <div className="h-[10%] border border-white flex items-center justify-between p-7 relative">
       <h1 className="text-2xl font-bold">Company</h1>
@@ -22,8 +25,11 @@ const Navbar = () => {
           <sup className="ml-1 text-xl absolute top-4">{cartLength}</sup>
         </NavLink>
       </div>
-      <button className="px-4 py-1 text-lg border border-gray-400 rounded-lg cursor-pointer">
-        Sign Up
+      <button
+        onClick={() => navigate("/auth")}
+        className="px-4 py-1 text-lg border border-gray-400 rounded-lg cursor-pointer"
+      >
+        Login
       </button>
     </div>
   );

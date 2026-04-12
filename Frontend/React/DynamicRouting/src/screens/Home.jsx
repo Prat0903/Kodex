@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import ProductCard from "../components/ProductCard";
+import { CartContext } from "../context/CartContext";
 
 const Home = () => {
   let [products, setProducts] = useState([]);
+
+  let { cartItems } = useContext(CartContext);
+
   useEffect(() => {
     (async () => {
       try {
@@ -17,9 +21,18 @@ const Home = () => {
 
   return (
     <div className="h-screen grid grid-cols-5 gap-5">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+      {products.map((product) => {
+        let productInCart = cartItems.find(
+          (cartProduct) => cartProduct.id === product.id,
+        );
+        return (
+          <ProductCard
+            key={product.id}
+            product={product}
+            quantity={productInCart?.quantity}
+          />
+        );
+      })}
     </div>
   );
 };
