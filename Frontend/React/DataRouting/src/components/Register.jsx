@@ -21,6 +21,7 @@ const Register = () => {
     setRegisteredUsers(users);
     localStorage.setItem("registered users", JSON.stringify(users));
     toast.success("User registered!!");
+    navigate("/");
     reset();
   };
 

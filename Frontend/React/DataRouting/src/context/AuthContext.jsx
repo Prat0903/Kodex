@@ -4,9 +4,11 @@ export let AuthContext = createContext();
 
 export let AuthProvider = ({ children }) => {
   let [registeredUsers, setRegisteredUsers] = useState(
-    JSON.parse(localStorage.getItem("reg users")) || [],
+    JSON.parse(localStorage.getItem("registered users")) || [],
   );
-  let [loggedInUser, setLoggedInUser] = useState(null);
+  let [loggedInUser, setLoggedInUser] = useState(
+    JSON.parse(localStorage.getItem("logged user")) || null,
+  );
 
   return (
     <AuthContext.Provider
