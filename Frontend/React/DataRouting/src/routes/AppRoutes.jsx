@@ -7,38 +7,52 @@ import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../components/Login";
 import Register from "../components/Register";
+import ProtectedDashboard from "./ProtectedDashboard";
+import DisableAuth from "./DisableAuth";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
     {
       path: "/dashboard",
-      element: <MainLayout />,
+      element: <ProtectedDashboard />,
       children: [
         {
           path: "",
-          element: <Home />,
-        },
-        {
-          path: "about",
-          element: <About />,
-        },
-        {
-          path: "contact",
-          element: <Contact />,
+          element: <MainLayout />,
+          children: [
+            {
+              path: "",
+              element: <Home />,
+            },
+            {
+              path: "about",
+              element: <About />,
+            },
+            {
+              path: "contact",
+              element: <Contact />,
+            },
+          ],
         },
       ],
     },
     {
       path: "/",
-      element: <AuthLayout />,
+      element: <DisableAuth />,
       children: [
         {
           path: "",
-          element: <Login />,
-        },
-        {
-          path: "register",
-          element: <Register />,
+          element: <AuthLayout />,
+          children: [
+            {
+              path: "",
+              element: <Login />,
+            },
+            {
+              path: "register",
+              element: <Register />,
+            },
+          ],
         },
       ],
     },

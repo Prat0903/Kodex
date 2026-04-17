@@ -28,6 +28,7 @@ const Login = () => {
       return;
     } else {
       setLoggedInUser(user);
+      navigate("/dashboard");
       toast.success("User logged in successfully!!");
       localStorage.setItem("logged user", JSON.stringify(user));
       reset();
