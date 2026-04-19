@@ -1,8 +1,9 @@
 import React, { useContext } from "react";
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
 
 const Navbar = () => {
+  let { pathname } = useLocation();
   let navigate = useNavigate();
   let { setLoggedInUser } = useContext(AuthContext);
 
@@ -11,9 +12,26 @@ const Navbar = () => {
       <div className="flex flex-col gap-15">
         <h1 className="text-3xl font-semibold">Logo</h1>
         <div className="flex flex-col gap-7">
-          <NavLink to="/dashboard">Home</NavLink>
-          <NavLink to="/dashboard/about">About</NavLink>
-          <NavLink to="/dashboard/contact">Contact</NavLink>
+          <NavLink
+            className={({ isActive }) =>
+              isActive && pathname === "/dashboard" ? "text-red-500" : ""
+            }
+            to="/dashboard"
+          >
+            Home
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? "text-red-500" : "")}
+            to="/dashboard/about"
+          >
+            About
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => (isActive ? "text-red-500" : "")}
+            to="/dashboard/contact"
+          >
+            Contact
+          </NavLink>
         </div>
       </div>
       <button

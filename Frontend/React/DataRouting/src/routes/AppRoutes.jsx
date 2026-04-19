@@ -9,6 +9,8 @@ import Login from "../components/Login";
 import Register from "../components/Register";
 import ProtectedDashboard from "./ProtectedDashboard";
 import DisableAuth from "./DisableAuth";
+import { getAllProducts } from "../api/productsApi";
+import ProductDetail from "../pages/ProductDetail";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -22,6 +24,15 @@ const AppRoutes = () => {
           children: [
             {
               path: "",
+              loader: async () => {
+                let data = await getAllProducts();
+                return data;
+              },
+              hydrateFallbackElement: (
+                <h1 className="text-4xl tracking-tight font-semibold">
+                  Products Loading...
+                </h1>
+              ),
               element: <Home />,
             },
             {
@@ -31,6 +42,10 @@ const AppRoutes = () => {
             {
               path: "contact",
               element: <Contact />,
+            },
+            {
+              path: "product/detail/:id",
+              element: <ProductDetail />,
             },
           ],
         },
