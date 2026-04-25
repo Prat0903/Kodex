@@ -1,9 +1,9 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import MainLayout from "../layouts/MainLayout";
-import Home from "../pages/Home";
-import About from "../pages/About";
-import Products from "../pages/Products";
+let Home = lazy(() => import("../pages/Home"));
+let About = lazy(() => import("../pages/About"));
+let Products = lazy(() => import("../pages/Products"));
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -12,16 +12,40 @@ const AppRoutes = () => {
       element: <MainLayout />,
       children: [
         {
-          path: "",
-          element: <Home />,
+          index: true,
+          element: (
+            <Suspense
+              fallback={
+                <h1 className="text-3xl text-center mt-5">Loading Home...</h1>
+              }
+            >
+              <Home />
+            </Suspense>
+          ),
         },
         {
           path: "about",
-          element: <About />,
+          element: (
+            <Suspense
+              fallback={
+                <h1 className="text-3xl text-center">Loading About...</h1>
+              }
+            >
+              <About />
+            </Suspense>
+          ),
         },
         {
           path: "products",
-          element: <Products />,
+          element: (
+            <Suspense
+              fallback={
+                <h1 className="text-3xl text-center">Loaidng Products...</h1>
+              }
+            >
+              <Products />
+            </Suspense>
+          ),
         },
       ],
     },
