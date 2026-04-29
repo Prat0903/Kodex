@@ -2,6 +2,7 @@ import React from "react";
 import Input from "../../../shared/components/Input";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
+import Button from "../../../shared/components/Button";
 
 const RegisterPage = () => {
   let navigate = useNavigate();
@@ -127,28 +128,7 @@ const RegisterPage = () => {
           </div>
 
           {/* Submit Button */}
-          <button
-            disabled={!isValid}
-            className={`w-full py-3.25 ${
-              isValid ? "bg-[#1a2340]" : "bg-gray-500"
-            } text-white rounded-xl text-[15px] font-semibold flex items-center justify-center gap-2.5 tracking-wide ${
-              isValid ? "hover:bg-[#232e52]" : "hover:bg-gray-600"
-            } active:scale-[0.99] transition-all mb-5`}
-          >
-            Create Account
-            <svg
-              className="w-4.75 h-4.75"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <line x1="19" y1="8" x2="19" y2="14" />
-              <line x1="22" y1="11" x2="16" y2="11" />
-            </svg>
-          </button>
+          <Button isValid={isValid} text={"Admin Register"} />
         </form>
       </div>
     </div>
