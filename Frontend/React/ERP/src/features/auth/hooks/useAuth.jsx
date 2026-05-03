@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router";
-import { useAuthContext } from "../../../shared/hooks/useAuthContext";
-import { useForm } from "react-hook-form";
+import { useAuthContext } from "../../../shared/hooks/useContextData";
 import { storage } from "../../../utils/localStorage";
 import { nanoid } from "nanoid";
+import { useRHF } from "../../../shared/hooks/useRHF";
 
 export let useAuth = () => {
   let navigate = useNavigate();
@@ -10,14 +10,7 @@ export let useAuth = () => {
   let { registeredAdmins, setRegisteredAdmins, setLoggedInAdmin } =
     useAuthContext();
 
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isValid },
-  } = useForm({
-    mode: "onChange",
-  });
+  let { reset } = useRHF();
 
   let handleRegisterFormSubmit = (data) => {
     let admins = [...registeredAdmins, { ...data, id: nanoid() }];
@@ -45,10 +38,6 @@ export let useAuth = () => {
 
   return {
     navigate,
-    register,
-    handleSubmit,
-    errors,
-    isValid,
     handleLoginFormSubmit,
     handleRegisterFormSubmit,
   };

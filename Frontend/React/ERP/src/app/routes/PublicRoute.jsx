@@ -1,6 +1,6 @@
 import React from "react";
 import { Navigate, Outlet } from "react-router";
-import { useAuthContext } from "../../shared/hooks/useAuthContext";
+import { useAuthContext } from "../../shared/hooks/useContextData";
 
 const PublicRoute = () => {
   let { loggedInAdmin } = useAuthContext();

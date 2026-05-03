@@ -7,6 +7,8 @@ import DashboardLayout from "../layouts/DashboardLayout";
 import HomePage from "../../features/dashboard/pages/HomePage";
 import PublicRoute from "./PublicRoute";
 import ProtectedRoute from "./ProtectedRoute";
+import EmployeePage from "../../features/employee/pages/EmployeePage";
+import RegistrationPage from "../../features/employee/pages/RegistrationPage";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -41,6 +43,14 @@ const AppRoutes = () => {
             {
               path: "",
               element: <HomePage />,
+            },
+            {
+              path: "employee",
+              element: <EmployeePage />,
+            },
+            {
+              path: "registration",
+              element: <RegistrationPage />,
             },
           ],
         },

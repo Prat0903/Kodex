@@ -2,16 +2,11 @@ import React from "react";
 import Input from "../../../shared/components/Input";
 import Button from "../../../shared/components/Button";
 import { useAuth } from "../hooks/useAuth";
+import { useRHF } from "../../../shared/hooks/useRHF";
 
 const RegisterPage = () => {
-  let {
-    navigate,
-    register,
-    handleSubmit,
-    errors,
-    isValid,
-    handleRegisterFormSubmit,
-  } = useAuth();
+  let { navigate, handleRegisterFormSubmit } = useAuth();
+  let { register, handleSubmit, errors, isValid } = useRHF();
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#e8edf5] via-[#dce4f0] to-[#c8d5e8] flex flex-col items-center justify-center gap-5 px-4 py-10 font-sans">
