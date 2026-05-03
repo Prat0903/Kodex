@@ -1,24 +1,17 @@
 import React from "react";
 import Input from "../../../shared/components/Input";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
 import Button from "../../../shared/components/Button";
+import { useAuth } from "../hooks/useAuth";
 
 const LoginPage = () => {
-  let navigate = useNavigate();
   let {
+    navigate,
     register,
     handleSubmit,
-    reset,
-    formState: { errors, isValid },
-  } = useForm({
-    mode: "onChange",
-  });
-
-  let handleFormSubmit = (data) => {
-    console.log(data);
-    reset();
-  };
+    errors,
+    isValid,
+    handleLoginFormSubmit,
+  } = useAuth();
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#e8edf5] via-[#dce4f0] to-[#c8d5e8] flex flex-col items-center justify-center gap-5 px-4 py-10 font-sans">
@@ -59,7 +52,7 @@ const LoginPage = () => {
 
         {/* Fields */}
         <form
-          onSubmit={handleSubmit(handleFormSubmit)}
+          onSubmit={handleSubmit(handleLoginFormSubmit)}
           className="flex flex-col gap-4 mb-4"
         >
           {/* Employee ID */}

@@ -5,30 +5,44 @@ import LoginPage from "../../features/auth/pages/LoginPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
 import DashboardLayout from "../layouts/DashboardLayout";
 import HomePage from "../../features/dashboard/pages/HomePage";
+import PublicRoute from "./PublicRoute";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayout />,
+      element: <PublicRoute />,
       children: [
         {
           path: "",
-          element: <LoginPage />,
-        },
-        {
-          path: "register",
-          element: <RegisterPage />,
+          element: <AuthLayout />,
+          children: [
+            {
+              path: "",
+              element: <LoginPage />,
+            },
+            {
+              path: "register",
+              element: <RegisterPage />,
+            },
+          ],
         },
       ],
     },
     {
       path: "/dashboard",
-      element: <DashboardLayout />,
+      element: <ProtectedRoute />,
       children: [
         {
           path: "",
-          element: <HomePage />,
+          element: <DashboardLayout />,
+          children: [
+            {
+              path: "",
+              element: <HomePage />,
+            },
+          ],
         },
       ],
     },

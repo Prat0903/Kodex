@@ -1,25 +1,17 @@
 import React from "react";
 import Input from "../../../shared/components/Input";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
 import Button from "../../../shared/components/Button";
+import { useAuth } from "../hooks/useAuth";
 
 const RegisterPage = () => {
-  let navigate = useNavigate();
-
   let {
+    navigate,
     register,
     handleSubmit,
-    reset,
-    formState: { errors, isValid },
-  } = useForm({
-    mode: "onChange",
-  });
-
-  let handleFormSubmit = (data) => {
-    console.log(data);
-    reset();
-  };
+    errors,
+    isValid,
+    handleRegisterFormSubmit,
+  } = useAuth();
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#e8edf5] via-[#dce4f0] to-[#c8d5e8] flex flex-col items-center justify-center gap-5 px-4 py-10 font-sans">
@@ -60,7 +52,7 @@ const RegisterPage = () => {
 
         {/* Fields */}
         <form
-          onSubmit={handleSubmit(handleFormSubmit)}
+          onSubmit={handleSubmit(handleRegisterFormSubmit)}
           className="flex flex-col gap-4 mb-4"
         >
           {/* Full Name */}
@@ -69,10 +61,6 @@ const RegisterPage = () => {
             name={"fullName"}
             rules={{
               required: "Full name is required",
-              minLength: {
-                value: 3,
-                message: "Name must be at least 3 characters long",
-              },
             }}
             error={errors.fullName}
             placeholder={"Enter your full name"}
@@ -86,10 +74,6 @@ const RegisterPage = () => {
             name={"email"}
             rules={{
               required: "Email is required",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Enter a valid email address",
-              },
             }}
             error={errors.email}
             placeholder={"Enter your email address"}
