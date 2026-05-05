@@ -39,7 +39,7 @@ const LoginPage = () => {
       {/* Card */}
       <div className="bg-white rounded-[20px] px-9 pt-9 pb-7 w-full max-w-105 shadow-[0_4px_32px_rgba(30,50,100,0.10),0_1px_4px_rgba(30,50,100,0.06)]">
         <h2 className="text-[22px] font-bold text-[#1a2340] mb-1">
-          Employee Login
+          Admin Login
         </h2>
         <p className="text-[13.5px] text-[#8a9ab8] mb-6">
           Access your secure workspace
@@ -93,7 +93,7 @@ const LoginPage = () => {
             </p>
           </div>
           {/* Submit Button */}
-          <Button isValid={isValid} text={"Admin Login"} />
+          <Button isValid={isValid} text={"Login"} />
         </form>
       </div>
     </div>

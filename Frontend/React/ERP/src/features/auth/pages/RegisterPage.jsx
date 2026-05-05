@@ -39,7 +39,7 @@ const RegisterPage = () => {
       {/* Card */}
       <div className="bg-white rounded-[20px] px-9 pt-9 pb-7 w-full max-w-105 shadow-[0_4px_32px_rgba(30,50,100,0.10),0_1px_4px_rgba(30,50,100,0.06)]">
         <h2 className="text-[22px] font-bold text-[#1a2340] mb-1">
-          Create Account
+          Create Admin Account
         </h2>
         <p className="text-[13.5px] text-[#8a9ab8] mb-6">
           Register to access your workspace
@@ -107,7 +107,7 @@ const RegisterPage = () => {
           </div>
 
           {/* Submit Button */}
-          <Button isValid={isValid} text={"Admin Register"} />
+          <Button isValid={isValid} text={"Register"} />
         </form>
       </div>
     </div>

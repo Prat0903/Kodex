@@ -1,53 +1,6 @@
 import React from "react";
-
-const employees = [
-  {
-    id: 1,
-    name: "Marcus Sterling",
-    email: "marcus.s@nexuserp.com",
-    role: "Senior Solutions Architect",
-    department: "Engineering",
-    status: "ACTIVE",
-    avatar: "https://i.pravatar.cc/40?img=11",
-  },
-  {
-    id: 2,
-    name: "Elena Rodriguez",
-    email: "elena.r@nexuserp.com",
-    role: "Global HR Lead",
-    department: "Human Resources",
-    status: "ACTIVE",
-    avatar: "https://i.pravatar.cc/40?img=47",
-  },
-  {
-    id: 3,
-    name: "James Thorne",
-    email: "j.thorne@nexuserp.com",
-    role: "DevOps Engineer",
-    department: "Engineering",
-    status: "ON LEAVE",
-    avatar: null,
-    initials: "JT",
-  },
-  {
-    id: 4,
-    name: "Aria Montgomery",
-    email: "aria.m@nexuserp.com",
-    role: "Head of Design",
-    department: "Creative",
-    status: "ACTIVE",
-    avatar: "https://i.pravatar.cc/40?img=45",
-  },
-  {
-    id: 5,
-    name: "David Chen",
-    email: "d.chen@nexuserp.com",
-    role: "Financial Analyst",
-    department: "Finance",
-    status: "REMOTE",
-    avatar: "https://i.pravatar.cc/40?img=53",
-  },
-];
+import { useEmployeeContext } from "../../../shared/hooks/useContextData";
+import { useNavigate } from "react-router";
 
 const statusStyles = {
   ACTIVE: "text-green-600 bg-green-50 border border-green-200",
@@ -56,6 +9,9 @@ const statusStyles = {
 };
 
 const HomePage = () => {
+  let { registeredEmployees } = useEmployeeContext();
+  let navigate = useNavigate();
+
   return (
     <div className="flex-1 bg-gray-50 min-h-screen">
       {/* Top Header */}
@@ -136,13 +92,6 @@ const HomePage = () => {
                 HR Director
               </p>
             </div>
-            <div className="w-9 h-9 rounded-full bg-blue-100 overflow-hidden">
-              <img
-                src="https://i.pravatar.cc/36?img=32"
-                alt="Sarah Jenkins"
-                className="w-full h-full object-cover"
-              />
-            </div>
           </div>
         </div>
       </header>
@@ -155,9 +104,6 @@ const HomePage = () => {
             <h2 className="text-[20px] font-bold text-[#1a2340] mb-0.5">
               Personnel Directory
             </h2>
-            <p className="text-[13.5px] text-gray-500">
-              Manage 1,284 employees across 12 global locations.
-            </p>
           </div>
           <div className="flex items-center gap-3">
             <button className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 rounded-lg text-[13.5px] font-medium text-[#1a2340] hover:bg-gray-50 transition-colors">
@@ -174,7 +120,12 @@ const HomePage = () => {
               </svg>
               Export
             </button>
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-[#1a2340] text-white rounded-lg text-[13.5px] font-semibold hover:bg-[#232e52] transition-colors">
+            <button
+              onClick={() => {
+                navigate("/dashboard/registration");
+              }}
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#1a2340] text-white rounded-lg text-[13.5px] font-semibold hover:bg-[#232e52] transition-colors"
+            >
               <svg
                 className="w-4 h-4"
                 viewBox="0 0 24 24"
@@ -315,9 +266,6 @@ const HomePage = () => {
               </svg>
             </button>
           </div>
-          <p className="text-[13px] text-gray-400">
-            Showing 1–10 of 1,284 results
-          </p>
         </div>
 
         {/* Table */}
@@ -343,11 +291,13 @@ const HomePage = () => {
           </div>
 
           {/* Table Rows */}
-          {employees.map((emp, i) => (
+          {registeredEmployees.map((emp, i) => (
             <div
               key={emp.id}
               className={`grid grid-cols-[40px_2fr_2fr_1.5fr_1fr_1fr] items-center px-5 py-4 ${
-                i !== employees.length - 1 ? "border-b border-gray-100" : ""
+                i !== registeredEmployees.length - 1
+                  ? "border-b border-gray-100"
+                  : ""
               } hover:bg-gray-50 transition-colors`}
             >
               {/* Checkbox */}
@@ -355,38 +305,29 @@ const HomePage = () => {
 
               {/* Name */}
               <div className="flex items-center gap-3">
-                {emp.avatar ? (
-                  <img
-                    src={emp.avatar}
-                    alt={emp.name}
-                    className="w-9 h-9 rounded-full object-cover shrink-0"
-                  />
-                ) : (
-                  <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
-                    <span className="text-[12px] font-bold text-blue-600">
-                      {emp.initials}
-                    </span>
-                  </div>
-                )}
                 <div>
                   <p className="text-[13.5px] font-semibold text-[#1a2340]">
-                    {emp.name}
+                    {emp.identity.firstName} {emp.identity.lastName}
                   </p>
-                  <p className="text-[12px] text-gray-400">{emp.email}</p>
+                  <p className="text-[12px] text-gray-400">
+                    {emp.communication.email}
+                  </p>
                 </div>
               </div>
 
               {/* Role */}
-              <p className="text-[13.5px] text-gray-600">{emp.role}</p>
+              <p className="text-[13.5px] text-gray-600">{emp.identity.role}</p>
 
               {/* Department */}
-              <p className="text-[13.5px] text-gray-600">{emp.department}</p>
+              <p className="text-[13.5px] text-gray-600">
+                {emp.identity.department}
+              </p>
 
               {/* Status */}
               <span
                 className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide w-fit ${statusStyles[emp.status]}`}
               >
-                {emp.status}
+                {emp.identity.status}
               </span>
 
               {/* Actions */}
@@ -424,8 +365,7 @@ const HomePage = () => {
           {/* Pagination */}
           <div className="flex items-center justify-between px-5 py-4 border-t border-gray-100">
             <p className="text-[13px] text-gray-500">
-              Page <span className="font-semibold text-[#1a2340]">1</span> of
-              129
+              Page <span className="font-semibold text-[#1a2340]">1</span> of 5
             </p>
             <div className="flex items-center gap-2">
               <button className="px-4 py-2 border border-gray-300 rounded-lg text-[13px] font-medium text-[#1a2340] bg-white hover:bg-gray-50 transition-colors">
