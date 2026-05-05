@@ -1,20 +1,8 @@
 import React from "react";
-import { useRHF } from "../../../shared/hooks/useRHF";
-import { useEmployeeContext } from "../../../shared/hooks/useContextData";
-import { nanoid } from "nanoid";
-import { storage } from "../../../utils/localStorage";
+import { useEmployee } from "../hooks/useEmployee";
 
 const RegistrationPage = () => {
-  let { register, handleSubmit, reset } = useRHF();
-  let { setRegisteredEmployees, registeredEmployees } = useEmployeeContext();
-
-  let handleFormSubmit = (data) => {
-    let employees = [...registeredEmployees, { ...data, id: nanoid() }];
-    setRegisteredEmployees(employees);
-    storage.set("registered employees", employees);
-    console.log(data);
-    reset();
-  };
+  let { handleFormSubmit, register, handleSubmit } = useEmployee();
 
   return (
     <div className="flex-1 bg-gray-50 min-h-screen flex flex-col">

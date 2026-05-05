@@ -17,6 +17,7 @@ export let useAuth = () => {
     setRegisteredAdmins(admins);
     storage.set("registered admins", admins);
     alert("admin registered!!");
+    navigate("/");
     reset();
   };
 
