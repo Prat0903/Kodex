@@ -19,7 +19,6 @@ const Login = ({ setToggle }) => {
   let handleFormSubmit = async (data) => {
     try {
       let res = await axios.post("https://dummyjson.com/auth/login", data);
-      console.log(res);
       dispatch(addUser(res.data));
       localStorage.setItem("accessToken", res.data.accessToken);
       reset();

@@ -1,12 +1,35 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import AuthLayout from "../layouts/AuthLayout";
 import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import PublicRoute from "./PublicRoute";
 import ProtectedRoute from "./ProtectedRoute";
+import axios from "axios";
+import { useDispatch } from "react-redux";
+import { addUser } from "../features/authSlice";
 
 const AppRoutes = () => {
+  let dispatch = useDispatch();
+
+  let token = localStorage.getItem("accessToken");
+
+  useEffect(() => {
+    (async () => {
+      try {
+        let res = await axios.get("https://dummyjson.com/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        console.log("loggedin user", res);
+        dispatch(addUser(res.data));
+      } catch (error) {
+        console.log("Error in me API", error);
+      }
+    })();
+  }, []);
+
   let router = createBrowserRouter([
     {
       path: "/",
