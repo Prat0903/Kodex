@@ -7,7 +7,7 @@ import PublicRoute from "./PublicRoute";
 import ProtectedRoute from "./ProtectedRoute";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import { addUser } from "../features/authSlice";
+import { addUser, removeUser } from "../features/authSlice";
 
 const AppRoutes = () => {
   let dispatch = useDispatch();
@@ -15,6 +15,10 @@ const AppRoutes = () => {
   let token = localStorage.getItem("accessToken");
 
   useEffect(() => {
+    if (!token) {
+      dispatch(removeUser());
+    }
+
     (async () => {
       try {
         let res = await axios.get("https://dummyjson.com/auth/me", {

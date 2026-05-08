@@ -16,6 +16,7 @@ let authSlice = createSlice({
     removeUser: (state) => {
       state.user = null;
       state.isAuthenticated = false;
+      state.isLoading = false;
     },
   },
 });
