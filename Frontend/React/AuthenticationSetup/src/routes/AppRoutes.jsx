@@ -7,7 +7,8 @@ import PublicRoute from "./PublicRoute";
 import ProtectedRoute from "./ProtectedRoute";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import { addUser, removeUser } from "../features/authSlice";
+import { removeUser } from "../features/authSlice";
+import { loginUser } from "../features/actions/authAction";
 
 const AppRoutes = () => {
   let dispatch = useDispatch();
@@ -27,7 +28,7 @@ const AppRoutes = () => {
           },
         });
         console.log("loggedin user", res);
-        dispatch(addUser(res.data));
+        dispatch(loginUser(res.data));
       } catch (error) {
         console.log("Error in me API", error);
       }

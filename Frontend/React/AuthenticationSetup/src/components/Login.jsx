@@ -1,8 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import axios from "axios";
 import { useDispatch } from "react-redux";
-import { addUser } from "../features/authSlice";
+import { loginUser } from "../features/actions/authAction";
 
 const Login = ({ setToggle }) => {
   const {
@@ -18,9 +17,7 @@ const Login = ({ setToggle }) => {
 
   let handleFormSubmit = async (data) => {
     try {
-      let res = await axios.post("https://dummyjson.com/auth/login", data);
-      dispatch(addUser(res.data));
-      localStorage.setItem("accessToken", res.data.accessToken);
+      dispatch(loginUser(data));
       reset();
     } catch (error) {
       console.log("Error in Auth API", error);
