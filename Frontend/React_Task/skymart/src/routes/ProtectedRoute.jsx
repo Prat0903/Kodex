@@ -1,12 +1,13 @@
-import React from "react";
-import { Outlet } from "react-router";
+import React, { useContext } from "react";
+import { Navigate, Outlet } from "react-router";
+import { Auth } from "../context/AuthContext";
 
 const ProtectedRoute = () => {
-  return (
-    <div>
-      <Outlet />
-    </div>
-  );
+  let { loggedinUser } = useContext(Auth);
+
+  if (!loggedinUser) return <Navigate to="/" />;
+
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

@@ -1,28 +1,64 @@
 import React from "react";
-import { RouterProvider, createBrowserRouter } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import AuthLayout from "../layouts/AuthLayout";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
+import LoginPage from "../pages/LoginPage";
+import RegisterPage from "../pages/RegisterPage";
+import DashboardLayout from "../layouts/DashboardLayout";
+import HomePage from "../pages/HomePage";
+import ShopPage from "../pages/ShopPage";
+import AboutPage from "../pages/AboutPage";
+import PublicRoute from "./PublicRoute";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
     {
       path: "/",
-      element: <AuthLayout />,
+      element: <PublicRoute />,
       children: [
         {
           path: "",
-          element: <Login />,
+          element: <AuthLayout />,
+          children: [
+            {
+              path: "",
+              element: <LoginPage />,
+            },
+            {
+              path: "register",
+              element: <RegisterPage />,
+            },
+          ],
         },
+      ],
+    },
+    {
+      path: "/dashboard",
+      element: <ProtectedRoute />,
+      children: [
         {
-          path: "register",
-          element: <Register />,
+          path: "",
+          element: <DashboardLayout />,
+          children: [
+            {
+              path: "",
+              element: <HomePage />,
+            },
+            {
+              path: "shop",
+              element: <ShopPage />,
+            },
+            {
+              path: "about",
+              element: <AboutPage />,
+            },
+          ],
         },
       ],
     },
   ]);
 
-  return <RouterProvider router={router}></RouterProvider>;
+  return <RouterProvider router={router} />;
 };
 
 export default AppRoutes;

@@ -1,9 +1,11 @@
 import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
 import { Auth } from "../context/AuthContext";
+import { useNavigate } from "react-router";
 
 const LoginPage = () => {
-  let { setLoginUser } = useContext(Auth);
+  let { registeredUsers, setLoggedinUser } = useContext(Auth);
+  let navigate = useNavigate();
 
   let {
     register,
@@ -15,7 +17,17 @@ const LoginPage = () => {
   });
 
   let handleLoginSubmit = (data) => {
-    console.log(data);
+    let loggedIn = registeredUsers.find(
+      (user) => user.email === data.email && user.password === data.password,
+    );
+
+    if (loggedIn) {
+      setLoggedinUser(loggedIn);
+      localStorage.setItem("logged user", JSON.stringify(loggedIn));
+      alert("User logged in!!");
+    } else {
+      alert("Invalid Credentials!!");
+    }
     reset();
   };
 
@@ -202,12 +214,12 @@ const LoginPage = () => {
             {/* Create Account */}
             <p className="text-center text-gray-400 text-sm mt-6">
               Don't have an account?{" "}
-              <a
-                href="#"
-                className="text-[#c8f135] font-semibold hover:underline"
+              <span
+                onClick={() => navigate("/register")}
+                className="text-[#c8f135] font-semibold hover:underline cursor-pointer"
               >
                 Create one
-              </a>
+              </span>
             </p>
           </form>
         </div>

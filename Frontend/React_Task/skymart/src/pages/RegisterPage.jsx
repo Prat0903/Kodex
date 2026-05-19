@@ -1,6 +1,30 @@
-import React from "react";
+import React, { useContext } from "react";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
+import { Auth } from "../context/AuthContext";
 
 const RegisterPage = () => {
+  let navigate = useNavigate();
+
+  let { registeredUsers, setRegisteredUsers } = useContext(Auth);
+
+  let {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isValid },
+  } = useForm({
+    mode: "onChange",
+  });
+
+  let handleRegisterSubmit = (data) => {
+    let users = [...registeredUsers, data];
+    setRegisteredUsers(users);
+    localStorage.setItem("registered users", JSON.stringify(users));
+    navigate("/");
+    reset();
+  };
+
   return (
     <div className="h-full flex flex-col items-center justify-center px-4">
       {/* Logo */}
@@ -21,7 +45,10 @@ const RegisterPage = () => {
       </div>
 
       {/* Card */}
-      <div className="bg-[#1c1c1c] border border-gray-700/50 rounded-3xl p-10 w-full max-w-lg">
+      <form
+        onSubmit={handleSubmit(handleRegisterSubmit)}
+        className="bg-[#1c1c1c] border border-gray-700/50 rounded-3xl p-10 w-full max-w-lg"
+      >
         <h2 className="text-white text-3xl font-bold mb-1">Create account</h2>
         <p className="text-gray-500 text-sm mb-8">
           Join SkyMart and start shopping
@@ -46,11 +73,17 @@ const RegisterPage = () => {
             </svg>
           </div>
           <input
+            {...register("fullName", { required: "Fullname is required" })}
             type="text"
             placeholder="Full name"
             className="w-full bg-[#252525] border border-gray-700/60 text-gray-300 placeholder-gray-500 rounded-2xl py-4 pl-12 pr-4 text-sm outline-none focus:border-[#c8f135] transition-colors"
           />
         </div>
+        {errors.fullName && (
+          <p className="text-red-500 text-sm -mt-1 mb-3">
+            {errors.fullName.message}
+          </p>
+        )}
 
         {/* Email */}
         <div className="relative mb-4">
@@ -71,11 +104,17 @@ const RegisterPage = () => {
             </svg>
           </div>
           <input
+            {...register("email", { required: "Email is required" })}
             type="email"
             placeholder="Email address"
             className="w-full bg-[#252525] border border-gray-700/60 text-gray-300 placeholder-gray-500 rounded-2xl py-4 pl-12 pr-4 text-sm outline-none focus:border-[#c8f135] transition-colors"
           />
         </div>
+        {errors.email && (
+          <p className="text-red-500 text-sm -mt-1 mb-3">
+            {errors.email.message}
+          </p>
+        )}
 
         {/* Password */}
         <div className="relative mb-4">
@@ -96,6 +135,13 @@ const RegisterPage = () => {
             </svg>
           </div>
           <input
+            {...register("password", {
+              required: "Password is required",
+              minLength: {
+                value: 6,
+                message: "Password must be of 6 characters",
+              },
+            })}
             type="password"
             placeholder="Password (min 6 chars)"
             className="w-full bg-[#252525] border border-gray-700/60 text-gray-300 placeholder-gray-500 rounded-2xl py-4 pl-12 pr-12 text-sm outline-none focus:border-[#c8f135] transition-colors"
@@ -122,34 +168,16 @@ const RegisterPage = () => {
             </svg>
           </div>
         </div>
-
-        {/* Confirm Password */}
-        <div className="relative mb-8">
-          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="w-5 h-5 text-gray-500"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
-              />
-            </svg>
-          </div>
-          <input
-            type="password"
-            placeholder="Confirm password"
-            className="w-full bg-[#252525] border border-gray-700/60 text-gray-300 placeholder-gray-500 rounded-2xl py-4 pl-12 pr-4 text-sm outline-none focus:border-[#c8f135] transition-colors"
-          />
-        </div>
+        {errors.password && (
+          <p className="text-red-500 text-sm -mt-1 mb-3">
+            {errors.password.message}
+          </p>
+        )}
 
         {/* Create Account Button */}
-        <button className="w-full bg-[#c8f135] text-black font-bold text-base rounded-2xl py-4 flex items-center justify-center gap-2 hover:bg-[#d4f54d] transition-colors mb-6">
+        <button
+          className={`w-full ${isValid ? "bg-[#c8f135] text-black hover:bg-[#d4f54d]" : "bg-gray-500"}  font-bold text-base rounded-2xl py-4 flex items-center justify-center gap-2  transition-colors mb-6`}
+        >
           Create Account
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -170,11 +198,14 @@ const RegisterPage = () => {
         {/* Sign In Link */}
         <p className="text-center text-gray-500 text-sm">
           Already have an account?{" "}
-          <a href="#" className="text-[#c8f135] font-bold hover:underline">
+          <span
+            onClick={() => navigate("/")}
+            className="text-[#c8f135] font-bold hover:underline cursor-pointer"
+          >
             Sign in
-          </a>
+          </span>
         </p>
-      </div>
+      </form>
     </div>
   );
 };

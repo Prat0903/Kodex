@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 
 const DashboardLayout = () => {
   return (
-    <div>
+    <div className="h-screen bg-[#111] text-white p-5">
       <Outlet />
     </div>
   );
