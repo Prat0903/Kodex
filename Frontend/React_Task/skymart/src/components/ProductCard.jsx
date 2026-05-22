@@ -3,7 +3,7 @@ import { Star, ShoppingCart } from "lucide-react";
 
 const ProductCard = ({product}) => {
   return (
-    <div className="w-75 rounded-lg overflow-hidden bg-black border border-zinc-800">
+    <div className="w-68 rounded-lg overflow-hidden bg-black border border-zinc-800">
       
       {/* Top Section */}
       <div className="bg-zinc-200 p-4 pb-8">
