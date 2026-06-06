@@ -4,7 +4,7 @@ import axios from "axios";
 const App = () => {
   let handleClick = () => {
      axios
-      .post("http://localhost:3000/create-user", {
+      .post("http://localhost:3000/users/register", {
         name: "Bangad Billa",
         email: "bangad@billa.com",
         mobile: 123456789,
