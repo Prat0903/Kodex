@@ -1,23 +1,28 @@
 import mongoose from "mongoose";
 
-let userSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
+let userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    email: {
+      type: String,
+      required: true,
+    },
+    mobile: {
+      type: Number,
+      required: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
   },
-  email: {
-    type: String,
-    required: true,
+  {
+    timestamps: true,
   },
-  mobile: {
-    type: Number,
-    required: true,
-  },
-  password: {
-    type: String,
-    required: true,
-  },
-});
+);
 
 let UserModel = mongoose.model("users", userSchema);
 
