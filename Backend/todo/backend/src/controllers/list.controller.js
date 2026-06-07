@@ -71,13 +71,13 @@ let updateListController = async (req, res) => {
     );
 
     return res.status(200).json({
-      message: "List upadted successfully!!",
+      message: "List updated successfully!!",
       list: updatedList,
     });
   } catch (error) {
     console.log(error);
     return res.status(500).json({
-      message: "Internal server erorr",
+      message: "Internal server error",
     });
   }
 };
@@ -86,7 +86,7 @@ let deleteListController = async (req, res) => {
   try {
     let listId = req.params.id;
 
-    let deletedList = await ListModel.findByIdAndDelete(id);
+    let deletedList = await ListModel.findByIdAndDelete(listId);
 
     return res.status(200).json({
       message: "List deleted successfully!!",
