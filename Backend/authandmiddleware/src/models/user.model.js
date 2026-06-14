@@ -44,5 +44,5 @@ userSchema.methods.comparePass = function (password) {
 };
 
 let UserModel = mongoose.model("users", userSchema);
-
+ 
 module.exports = UserModel;
