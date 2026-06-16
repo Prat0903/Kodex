@@ -1,35 +1,17 @@
 const UserModel = require("../models/user.model");
+const {
+  registerService,
+  loginService,
+  accessTokenService,
+} = require("../services/auth.service");
 const { generateAccessToken, generateRefreshToken } = require("../utils/token");
 let jwt = require("jsonwebtoken");
 
 let registerController = async (req, res) => {
   try {
-    let { name, email, password, mobile } = req.body;
-
-    if (!email || !password)
-      return res.status(400).json({
-        message: "email and password are required",
-      });
-
-    let existingUser = await UserModel.findOne({ email });
-
-    if (existingUser)
-      return res.status(409).json({
-        message: "User is already registered",
-      });
-
-    let newUser = await UserModel.create({
-      name,
-      email,
-      password,
-      mobile,
-    });
-
-    let accessToken = generateAccessToken(newUser._id);
-    let refreshToken = generateRefreshToken(newUser._id);
-
-    newUser.refreshToken = refreshToken;
-    await newUser.save();
+    let { accessToken, refreshToken, newUser } = await registerService(
+      req.body,
+    );
 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
@@ -55,32 +37,9 @@ let registerController = async (req, res) => {
 
 let loginController = async (req, res) => {
   try {
-    let { email, password } = req.body;
-
-    if (!email || !password)
-      return res.status(400).json({
-        message: "email and password are required",
-      });
-
-    let isExisting = await UserModel.findOne({ email });
-
-    if (!isExisting)
-      return res.status(404).json({
-        message: "User not found",
-      });
-
-    // let comparePassword = isExisting.comparePass(password);
-
-    // if (!comparePassword)
-    //   return res.status(401).json({
-    //     message: "Invalid credentials",
-    //   });
-
-    let accessToken = generateAccessToken(isExisting._id);
-    let refreshToken = generateRefreshToken(isExisting._id);
-
-    isExisting.refreshToken = refreshToken;
-    await isExisting.save();
+    let { accessToken, refreshToken, isExisting } = await loginService(
+      req.body,
+    );
 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
@@ -105,36 +64,7 @@ let loginController = async (req, res) => {
 
 let getAccessTokenController = async (req, res) => {
   try {
-    let refreshToken = req.cookies.refreshToken;
-
-    if (!refreshToken)
-      return res.status(404).json({
-        message: "Unauthorized user",
-      });
-
-    let decodeRefreshToken = jwt.verify(
-      refreshToken,
-      process.env.JWT_SECRET_REFRESH,
-    );
-
-    if (!decodeRefreshToken)
-      return res.status(401).json({
-        message: "Unauthorized user",
-      });
-
-    let user = await UserModel.findById(decodeRefreshToken.userId);
-
-    if (!user)
-      return res.status(401).json({
-        message: "Unauthorized user",
-      });
-
-    if (refreshToken !== user.refreshToken)
-      return res.status(401).json({
-        message: "Unauthorized user",
-      });
-
-    let accessToken = generateAccessToken(user._id);
+    let { refreshToken } = await accessTokenService(req.cookies.refreshToken);
 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
