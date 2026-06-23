@@ -5,7 +5,7 @@ let router = express.Router();
 
 router.get("/", authMiddlware, (req, res) => {
   try {
-    // console.log('');
+    console.log("req user -->", req.user);
     return res.send("This is middleware");
   } catch (error) {
     console.log(error);
