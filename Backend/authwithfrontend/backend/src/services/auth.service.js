@@ -7,7 +7,7 @@ let registerService = async (data) => {
 
   if (!name || !email || !password) throw new Error("All fields are required");
 
-  let isExisting = await UserModel.find({ email });
+  let isExisting = await UserModel.findOne({ email });
 
   if (isExisting) throw new Error("User is already registered");
 
@@ -31,7 +31,7 @@ let loginService = async (data) => {
 
   if (!email || !password) throw new Error("All fields are required");
 
-  let isExisting = await UserModel.find({ email });
+  let isExisting = await UserModel.findOne({ email });
 
   if (!isExisting) throw new Error("User not found");
 
