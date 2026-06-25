@@ -64,7 +64,7 @@ let loginController = async (req, res) => {
 
 let getAccessTokenController = async (req, res) => {
   try {
-    let { refreshToken } = await accessTokenService(req.cookies.refreshToken);
+    let { accessToken } = await accessTokenService(req.cookies.refreshToken);
 
     res.cookie("accessToken", accessToken, {
       httpOnly: true,

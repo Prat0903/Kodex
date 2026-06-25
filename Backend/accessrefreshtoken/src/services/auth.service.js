@@ -40,9 +40,9 @@ let loginService = async (data) => {
 
   if (!isExisting) throw new Error("User not found");
 
-//   let comparePassword = isExisting.comparePass(password);
+  //   let comparePassword = isExisting.comparePass(password);
 
-//   if (!comparePassword) throw new Error("Invalid credentials");
+  //   if (!comparePassword) throw new Error("Invalid credentials");
 
   let accessToken = generateAccessToken(isExisting._id);
   let refreshToken = generateRefreshToken(isExisting._id);
@@ -76,7 +76,7 @@ let accessTokenService = async (refreshToken) => {
   let accessToken = generateAccessToken(user._id);
 
   return {
-    refreshToken,
+    accessToken,
   };
 };
 
