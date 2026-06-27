@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { loginAction } from "./authAction";
 
 export let authSlice = createSlice({
   name: "auth",
@@ -18,6 +19,22 @@ export let authSlice = createSlice({
       state.isAuthenticated = false;
       state.isLoading = false;
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(loginAction.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(loginAction.fulfilled, (state, action) => {
+        state.user = action.payload;
+        state.isAuthenticated = true;
+        state.isLoading = false;
+      })
+      .addCase(loginAction.rejected, (state) => {
+        state.user = null;
+        state.isAuthenticated = false;
+        state.isLoading = false;
+      });
   },
 });
 

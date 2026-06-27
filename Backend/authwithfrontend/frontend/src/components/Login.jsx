@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { axiosInstance } from "../config/axiosInstance";
 import { useDispatch } from "react-redux";
-import { addUser } from "../features/authSlice";
+import { loginAction } from "../features/authAction";
 
 const Login = () => {
   let {
@@ -19,7 +19,7 @@ const Login = () => {
 
   let handleFormSubmit = async (data) => {
     let res = await axiosInstance.post("/auth/login", data);
-    dispatch(addUser(res.data.user));
+    dispatch(loginAction(data));
     reset();
   };
 
