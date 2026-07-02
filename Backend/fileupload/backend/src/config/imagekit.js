@@ -6,7 +6,7 @@ let storageInstance = new Imagekit({
   urlEndpoint: process.env.IK_URL,
 });
 
-let fileUpload = async () => {
+let fileUpload = async (file, fileName) => {
   try {
     let options = {
       file,
