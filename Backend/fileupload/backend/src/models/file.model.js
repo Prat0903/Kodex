@@ -2,10 +2,12 @@ let mongoose = require("mongoose");
 
 let fileSchema = new mongoose.Schema(
   {
-    images: {
-      type: String,
-      required: true,
-    },
+    images: [
+      {
+        type: String,
+        required: true,
+      },
+    ],
 
     name: String,
   },

@@ -16,4 +16,21 @@ let fileUploadService = async (file) => {
   };
 };
 
-module.exports = { fileUploadService };
+let filesUploadService = async (files) => {
+  if (!files) throw new Error("Files not found");
+
+  let uploadedFiles = await Promise.all(
+    files.map((elem) => {
+      return fileUpload(elem.buffer, elem.originalname);
+    }),
+  );
+
+  let newFiles = await FileModel.create({
+    images: uploadedFiles.map((elem) => elem.url),
+    name: "Sample",
+  });
+
+  return { newFiles };
+};
+
+module.exports = { fileUploadService, filesUploadService };
