@@ -3,6 +3,7 @@ require("dotenv").config();
 let express = require("express");
 let passport = require("passport");
 let cookieParser = require("cookie-parser");
+let cors = require("cors");
 var GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 let authRoutes = require("./routes/auth.routes");
@@ -13,6 +14,12 @@ let app = express();
 app.use(express.json());
 app.use(passport.initialize());
 app.use(cookieParser());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 passport.use(
   new GoogleStrategy(
