@@ -1,5 +1,9 @@
 const UserModel = require("../models/user.model");
-const { registerService, loginService } = require("../services/auth.service");
+const {
+  registerService,
+  loginService,
+  forgetPasswordService,
+} = require("../services/auth.service");
 const generateToken = require("../utils/token");
 
 let regsiterController = async (req, res) => {
@@ -41,7 +45,26 @@ let loginController = async (req, res) => {
   }
 };
 
+let forgetPasswordController = async (req, res) => {
+  try {
+    let result = await forgetPasswordService(req.body);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+let resetPasswordController = async (req, res) => {
+  // let token = req.params.token;
+
+  res.render("update.ejs");
+};
+
 module.exports = {
   regsiterController,
   loginController,
+  forgetPasswordController,
+  resetPasswordController
 };

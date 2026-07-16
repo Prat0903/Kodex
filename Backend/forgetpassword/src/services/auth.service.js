@@ -1,5 +1,8 @@
 const UserModel = require("../models/user.model");
 let bcrypt = require("bcrypt");
+const { generateRawToken } = require("../utils/token");
+const emailTemp = require("../utils/emailTemplate");
+const sendEmail = require("../config/mail");
 
 let registerService = async (data) => {
   let { name, email, password } = data;
@@ -36,7 +39,26 @@ let loginService = async (data) => {
   return isExisted;
 };
 
+let forgetPasswordService = async ({ email }) => {
+  if (!email) throw new Error("Email is required");
+
+  let isExist = await UserModel.findOne({ email });
+
+  if (!isExist) throw new Error("User not found");
+
+  let rawToken = generateRawToken(isExist._id);
+
+  let resetLink = `http://localhost:3000/api/auth/reset-password/${rawToken}`;
+
+  let mailFormat = emailTemp(isExist.name, resetLink);
+
+  await sendEmail(isExist.email, "For Reset Password", mailFormat);
+
+  return null;
+};
+
 module.exports = {
   registerService,
   loginService,
+  forgetPasswordService,
 };

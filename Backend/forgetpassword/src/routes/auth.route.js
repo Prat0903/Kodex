@@ -2,6 +2,8 @@ let express = require("express");
 const {
   regsiterController,
   loginController,
+  forgetPasswordController,
+  resetPasswordController,
 } = require("../controllers/auth.controller");
 const authMiddleware = require("../middleware/auth.middleware");
 
@@ -9,6 +11,8 @@ let router = express.Router();
 
 router.post("/register", regsiterController);
 router.post("/login", loginController);
+router.post("/forget-password", forgetPasswordController);
+router.get("/reset-password/:token", resetPasswordController);
 
 router.get("/dashboard", authMiddleware, (req, res) => {
   try {
