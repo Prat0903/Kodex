@@ -57,8 +57,26 @@ let forgetPasswordService = async ({ email }) => {
   return null;
 };
 
+let updatePasswordService = async ({ password, confirmPassword }, userId) => {
+  if (!password || !confirmPassword)
+    throw new Error("Password and confirmation are required");
+
+  if (password !== confirmPassword) throw new Error("Passwords do not match");
+
+  let hashedPass = await bcrypt.hash(password, 10);
+
+  let updatedUser = await UserModel.findByIdAndUpdate(
+    userId,
+    { password: hashedPass },
+    { new: true },
+  );
+
+  return updatedUser;
+};
+
 module.exports = {
   registerService,
   loginService,
   forgetPasswordService,
+  updatePasswordService,
 };

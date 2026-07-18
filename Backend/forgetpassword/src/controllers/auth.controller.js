@@ -3,6 +3,7 @@ const {
   registerService,
   loginService,
   forgetPasswordService,
+  updatePasswordService,
 } = require("../services/auth.service");
 const { generateToken } = require("../utils/token");
 let jwt = require("jsonwebtoken");
@@ -71,40 +72,19 @@ let resetPasswordController = async (req, res) => {
 
   let decode = jwt.verify(token, process.env.RAW_SECRET);
 
-  if (!decode)
-    return res.status(401).json({
-      message: "Unauthorized user",
-    });
-
   let user = await UserModel.findById(decode.id);
+
+  if (!user)
+    return res.status(404).json({
+      message: "User not found",
+    });
 
   res.render("update.ejs", { userId: user._id });
 };
 
 let updatePasswordController = async (req, res) => {
   try {
-    let { password, confirmPassword } = req.body;
-    let userId = req.params.userId;
-
-    if (!password || !confirmPassword) {
-      return res.status(400).json({
-        message: "Password and confirmation are required",
-      });
-    }
-
-    if (password !== confirmPassword) {
-      return res.status(400).json({
-        message: "Passwords do not match",
-      });
-    }
-
-    let hashedPass = await bcrypt.hash(password, 10);
-
-    let updatedUser = await UserModel.findByIdAndUpdate(
-      userId,
-      { password: hashedPass },
-      { new: true },
-    );
+    let updatedUser = await updatePasswordService(req.body, req.params.userId);
 
     if (!updatedUser) {
       return res.status(404).json({
