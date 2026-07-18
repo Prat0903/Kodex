@@ -4,6 +4,7 @@ let cookieParser = require("cookie-parser");
 let app = express();
 let authRoutes = require("./routes/auth.route");
 
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 

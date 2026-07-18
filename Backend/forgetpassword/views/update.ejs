@@ -6,9 +6,18 @@
     <title>Document</title>
   </head>
   <body>
-    <form action="">
-      <input type="text" placeholder="Enter password" />
-      <input type="text" placeholder="Confirm password" />
+    <h4>User id is <%= userId%></h4>
+
+    <form
+      action="http://localhost:3000/api/auth/update-password/<%= userId%>"
+      method="POST"
+    >
+      <input name="password" type="password" placeholder="Enter password" />
+      <input
+        name="confirmPassword"
+        type="password"
+        placeholder="Confirm password"
+      />
       <button>Update</button>
     </form>
   </body>

@@ -8,8 +8,10 @@
   <body>
     <h1>This is for Reset Password</h1>
 
-    <input type="email" placeholder="Enter your email" />
-    <button>Send</button>
+    <form action="http://localhost:3000/api/auth/forget-password" method="POST">
+      <input name="email" type="email" placeholder="Enter your email" />
+      <button>Send</button>
+    </form>
 
     <h2>A link will be sent on mail to reset password</h2>
   </body>
