@@ -8,6 +8,7 @@ const {
 const { generateToken } = require("../utils/token");
 let jwt = require("jsonwebtoken");
 let bcrypt = require("bcrypt");
+const cacheInstance = require("../config/caching");
 
 let regsiterController = async (req, res) => {
   try {
@@ -104,10 +105,35 @@ let updatePasswordController = async (req, res) => {
   }
 };
 
+let logoutController = async (req, res) => {
+  try {
+    let token = req.cookies.token;
+
+    if (!token)
+      return res.status(404).json({
+        message: "Internal server error",
+      });
+
+    cacheInstance.set(token, "blacklisted");
+
+    res.clearCookie("token");
+
+    return res.status(200).json({
+      message: "User logged out",
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
 module.exports = {
   regsiterController,
   loginController,
   forgetPasswordController,
   resetPasswordController,
   updatePasswordController,
+  logoutController,
 };

@@ -5,6 +5,7 @@ const {
   forgetPasswordController,
   resetPasswordController,
   updatePasswordController,
+  logoutController,
 } = require("../controllers/auth.controller");
 const authMiddleware = require("../middleware/auth.middleware");
 
@@ -15,6 +16,7 @@ router.post("/login", loginController);
 router.post("/forget-password", forgetPasswordController);
 router.get("/reset-password/:token", resetPasswordController);
 router.post("/update-password/:userId", updatePasswordController);
+router.get("/logout", logoutController);
 
 router.get("/dashboard", authMiddleware, (req, res) => {
   try {
