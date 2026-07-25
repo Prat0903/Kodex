@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 let notesSchema = new mongoose.Schema({
-  notes: String,
+  title: String,
   description: String,
 });
 
