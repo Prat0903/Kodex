@@ -1,13 +1,65 @@
 import express from "express";
-import NotesModel from "./models/notes.model.js";
 import mongoose from "mongoose";
+import cookies from "cookie-parser";
+import jwt from "jsonwebtoken";
+
+import NotesModel from "./models/notes.model.js";
+import UserModel from "./models/user.model.js";
 
 let app = express();
 
 app.use(express.json());
+app.use(cookies());
+
+app.post("/api/auth/register", async (req, res) => {
+  let { name, email } = req.body;
+
+  if (!name || !email)
+    return res.status(400).json({
+      message: "Name and Email are required",
+    });
+
+  if (name.trim().length < 3)
+    return res.status(400).json({
+      message: "Name should be atleast 4 characters long",
+    });
+
+  let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ error: "Invalid email format" });
+  }
+
+  let newUser = await UserModel.create({
+    name,
+    email,
+  });
+
+  let token = jwt.sign(
+    { id: newUser._id, email: newUser.email },
+    process.env.JWT_SECRET,
+  );
+
+  res.cookie("token", token);
+
+  return res.status(201).json({
+    message: "User registered successfully",
+    user: newUser,
+  });
+});
+
+// app.get("/api/auth/me", async (req, res) => {
+//   let token = req.cookies.token;
+
+//   console.log("Token from req ->", token);
+// });
 
 app.post("/api/notes", async (req, res) => {
   let { title, description } = req.body;
+
+  let token = req.cookies.token;
+  let user = jwt.verify(token, process.env.JWT_SECRET);
+
+  req.user = user;
 
   if (!title || !description)
     return res.status(400).json({
@@ -27,6 +79,7 @@ app.post("/api/notes", async (req, res) => {
   let newNote = await NotesModel.create({
     title,
     description,
+    user: req.user.email,
   });
 
   return res.status(201).json({
@@ -36,7 +89,14 @@ app.post("/api/notes", async (req, res) => {
 });
 
 app.get("/api/notes", async (req, res) => {
-  let getNotes = await NotesModel.find();
+  let token = req.cookies.token;
+  let user = jwt.verify(token, process.env.JWT_SECRET);
+
+  req.user = user;
+
+  let getNotes = await NotesModel.find({
+    user: req.user.email,
+  });
 
   return res.status(200).json({
     message: "Notes fetched successfully",
