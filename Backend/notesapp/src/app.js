@@ -12,11 +12,11 @@ app.use(express.json());
 app.use(cookies());
 
 app.post("/api/auth/register", async (req, res) => {
-  let { name, email } = req.body;
+  let { name, email, password } = req.body;
 
-  if (!name || !email)
+  if (!name || !email || !password)
     return res.status(400).json({
-      message: "Name and Email are required",
+      message: "Name, Email and Password are required",
     });
 
   if (name.trim().length < 3)
@@ -26,12 +26,18 @@ app.post("/api/auth/register", async (req, res) => {
 
   let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return res.status(400).json({ error: "Invalid email format" });
+    return res.status(400).json({ message: "Invalid email format" });
   }
+
+  if (password.trim().length < 6)
+    return res.status(400).json({
+      message: "Password must be atleast 6 charcters long",
+    });
 
   let newUser = await UserModel.create({
     name,
     email,
+    password,
   });
 
   let token = jwt.sign(
@@ -44,6 +50,49 @@ app.post("/api/auth/register", async (req, res) => {
   return res.status(201).json({
     message: "User registered successfully",
     user: newUser,
+  });
+});
+
+app.post("/api/auth/login", async (req, res) => {
+  let { email, password } = req.body;
+
+  if (!email || !password)
+    return res.status(400).json({
+      message: "Email and Password are required",
+    });
+
+  let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ message: "Invalid email format" });
+  }
+
+  if (password.trim().length < 6)
+    return res.status(400).json({
+      message: "Password must be atleast 6 characters long",
+    });
+
+  let isExisted = await UserModel.findOne({ email });
+
+  if (!isExisted)
+    return res.status(404).json({
+      message: "User not found",
+    });
+
+  if (isExisted.password !== password)
+    return res.status(401).json({
+      message: "Invalid credential",
+    });
+
+  let token = jwt.sign(
+    { id: isExisted._id, email: isExisted.email },
+    process.env.JWT_SECRET,
+  );
+
+  res.cookie("token", token);
+
+  return res.status(200).json({
+    message: "User logged in",
+    user: isExisted,
   });
 });
 
