@@ -164,7 +164,7 @@ app.patch("/api/notes/:noteId", authMiddleware, async (req, res) => {
     });
 
   let note = await NotesModel.findOne({
-    _id: id,
+    _id: noteId,
     user: req.user.email,
   });
 
@@ -191,7 +191,7 @@ app.delete("/api/notes/:noteId", authMiddleware, async (req, res) => {
     });
 
   let note = await NotesModel.findOne({
-    _id: id,
+    _id: noteId,
     user: req.user.email,
   });
 
