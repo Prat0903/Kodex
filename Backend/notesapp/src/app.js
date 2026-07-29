@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 
 import NotesModel from "./models/notes.model.js";
 import UserModel from "./models/user.model.js";
+import { authMiddleware } from "./middleware/auth.middleware.js";
 
 let app = express();
 
@@ -78,7 +79,7 @@ app.post("/api/auth/login", async (req, res) => {
       message: "User not found",
     });
 
-  if (isExisted.password !== password)
+  if (!(await isExisted.matchPassword(password)))
     return res.status(401).json({
       message: "Invalid credential",
     });
@@ -102,13 +103,8 @@ app.post("/api/auth/login", async (req, res) => {
 //   console.log("Token from req ->", token);
 // });
 
-app.post("/api/notes", async (req, res) => {
+app.post("/api/notes", authMiddleware, async (req, res) => {
   let { title, description } = req.body;
-
-  let token = req.cookies.token;
-  let user = jwt.verify(token, process.env.JWT_SECRET);
-
-  req.user = user;
 
   if (!title || !description)
     return res.status(400).json({
@@ -137,12 +133,7 @@ app.post("/api/notes", async (req, res) => {
   });
 });
 
-app.get("/api/notes", async (req, res) => {
-  let token = req.cookies.token;
-  let user = jwt.verify(token, process.env.JWT_SECRET);
-
-  req.user = user;
-
+app.get("/api/notes", authMiddleware, async (req, res) => {
   let getNotes = await NotesModel.find({
     user: req.user.email,
   });
@@ -153,7 +144,7 @@ app.get("/api/notes", async (req, res) => {
   });
 });
 
-app.patch("/api/notes/:noteId", async (req, res) => {
+app.patch("/api/notes/:noteId", authMiddleware, async (req, res) => {
   let { noteId } = req.params;
   let { description } = req.body;
 
@@ -172,7 +163,10 @@ app.patch("/api/notes/:noteId", async (req, res) => {
       message: "Description should be 10 characters long",
     });
 
-  let note = await NotesModel.findById(noteId);
+  let note = await NotesModel.findOne({
+    _id: id,
+    user: req.user.email,
+  });
 
   if (!note)
     return res.status(404).json({
@@ -188,7 +182,7 @@ app.patch("/api/notes/:noteId", async (req, res) => {
   });
 });
 
-app.delete("/api/notes/:noteId", async (req, res) => {
+app.delete("/api/notes/:noteId", authMiddleware, async (req, res) => {
   let { noteId } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(noteId))
@@ -196,7 +190,10 @@ app.delete("/api/notes/:noteId", async (req, res) => {
       message: "Invalid note ID",
     });
 
-  let note = await NotesModel.findByIdAndDelete(noteId);
+  let note = await NotesModel.findOne({
+    _id: id,
+    user: req.user.email,
+  });
 
   if (!note)
     return res.status(404).json({
