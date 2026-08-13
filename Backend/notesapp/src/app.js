@@ -190,7 +190,7 @@ app.delete("/api/notes/:noteId", authMiddleware, async (req, res) => {
       message: "Invalid note ID",
     });
 
-  let note = await NotesModel.findOne({
+  let note = await NotesModel.findOneAndDelete({
     _id: noteId,
     user: req.user.email,
   });
