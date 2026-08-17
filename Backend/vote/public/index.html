@@ -91,7 +91,13 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script>
-      let socket = io();
+      let roomName = prompt("Enter room name");
+
+      let socket = io({
+        query: {
+          room: roomName,
+        },
+      });
 
       document.querySelector(".yes-btn").addEventListener("click", () => {
         socket.emit("vote_yes");

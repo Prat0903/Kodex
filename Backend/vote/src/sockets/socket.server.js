@@ -1,9 +1,6 @@
 import { Server } from "socket.io";
 
-let voteCounts = {
-  yes: 0,
-  no: 0,
-};
+let voteCounts = {};
 
 let sockets = [];
 
@@ -11,15 +8,21 @@ export default function initSocket(httpServer) {
   let io = new Server(httpServer);
 
   io.on("connection", (socket) => {
-    console.log("a user connected");
+    let { room } = socket.handshake.query;
+    console.log(`User joined room: ${room}`);
+    socket.join(room);
+
+    if (!voteCounts[room]) {
+      voteCounts[room] = { yes: 0, no: 0 };
+    }
 
     socket.on("vote_yes", () => {
       if (sockets.includes(socket.id)) {
         return;
       }
 
-      voteCounts.yes += 1;
-      io.emit("vote_update", voteCounts);
+      voteCounts[room].yes += 1;
+      io.to(room).emit("vote_update", voteCounts[room]);
 
       sockets.push(socket.id);
     });
@@ -29,8 +32,8 @@ export default function initSocket(httpServer) {
         return;
       }
 
-      voteCounts.no += 1;
-      io.emit("vote_update", voteCounts);
+      voteCounts[room].no += 1;
+      io.to(room).emit("vote_update", voteCounts[room]);
 
       sockets.push(socket.id);
     });
