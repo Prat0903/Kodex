@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+import Home from "../features/home/pages/Home";
 
 let router = createBrowserRouter([
   {
@@ -8,6 +9,10 @@ let router = createBrowserRouter([
   {
     path: "about",
     element: <h1>About</h1>,
+  },
+  {
+    path: "/username",
+    element: <Home />,
   },
 ]);
 
