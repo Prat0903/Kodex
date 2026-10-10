@@ -11,7 +11,7 @@ let router = createBrowserRouter([
     element: <h1>About</h1>,
   },
   {
-    path: "/username",
+    path: "/:username",
     element: <Home />,
   },
 ]);
