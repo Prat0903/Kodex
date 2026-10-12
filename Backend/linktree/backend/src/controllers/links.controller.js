@@ -46,3 +46,22 @@ export let getLinksByUser = async (req, res) => {
     links,
   });
 };
+
+export let incrementLinkClick = async (req, res) => {
+  let { linkId } = req.params;
+
+  let link = await linkModel.findById(linkId);
+
+  if (!link) {
+    return res.status(404).json({
+      message: "Link not found",
+    });
+  }
+  link.clicks += 1;
+  await link.save();
+
+  return res.status(200).json({
+    message: "Link count incremented",
+    link,
+  });
+};
