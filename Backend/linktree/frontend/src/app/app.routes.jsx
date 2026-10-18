@@ -3,29 +3,38 @@ import Home from "../features/home/pages/Home";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../features/auth/pages/Login";
 import Register from "../features/auth/pages/Register";
+import PublicRoute from "../routes/PublicRoute";
+import ProtectedRoute from "../routes/ProtectedRoute";
 
 let router = createBrowserRouter([
   {
     path: "/",
-    element: <AuthLayout />,
+    element: <PublicRoute />,
     children: [
       {
         path: "",
-        element: <Login />,
-      },
-      {
-        path: "/login",
-        element: <Login />,
-      },
-      {
-        path: "/register",
-        element: <Register />,
+        element: <AuthLayout />,
+        children: [
+          {
+            path: "",
+            element: <Login />,
+          },
+          {
+            path: "register",
+            element: <Register />,
+          },
+        ],
       },
     ],
   },
   {
-    path: "/home",
-    element: <h1>Home</h1>,
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "/home",
+        element: <h1>Home</h1>,
+      },
+    ],
   },
   {
     path: "/about",

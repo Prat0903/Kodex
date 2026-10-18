@@ -1,19 +1,31 @@
+import { useState, useEffect } from "react";
 import { registerUser, loginUser } from "../services/auth.api";
 
 export let useAuth = () => {
-  let userRegister = async ({ username, email, password }) => {
-    try {
-      let newUser = await registerUser({ username, email, password });
-      return newUser;
-    } catch (error) {
-      console.log(error);
-      throw error;
-    }
-  };
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  let userLogin = async ({ email, password }) => {
+   useEffect(() => {
     try {
-      let response = await loginUser({ email, password });
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
+    } catch (error) {
+      console.error("Failed to parse user from localStorage:", error);
+      localStorage.removeItem("user"); // Clear corrupted data
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  let userRegister = async (data) => {
+    try {
+      const response = await registerUser(data);
+      if (response.user) {
+        setUser(response.user);
+        localStorage.setItem("user", JSON.stringify(response.user));
+      }
       return response;
     } catch (error) {
       console.log(error);
@@ -21,5 +33,24 @@ export let useAuth = () => {
     }
   };
 
-  return { userRegister, userLogin };
+  let userLogin = async (data) => {
+    try {
+      const response = await loginUser(data);
+      if (response.user) {
+        setUser(response.user);
+        localStorage.setItem("user", JSON.stringify(response.user));
+      }
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  };
+
+  let logout = () => {
+    setUser(null);
+    localStorage.removeItem("user");
+  };
+
+  return { user, isLoading, userRegister, userLogin, logout };
 };

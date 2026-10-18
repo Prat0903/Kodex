@@ -13,6 +13,8 @@ const Login = () => {
   });
 
   let { userLogin } = useAuth();
+
+
   let navigate = useNavigate();
 
   let handleFormSubmit = async (data) => {
@@ -20,7 +22,7 @@ const Login = () => {
     if (response) {
       alert("Login successful");
       reset();
-      navigate("/home");
+      navigate(`/${response.user.username}`);
     }
   };
 
