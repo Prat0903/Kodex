@@ -23,3 +23,8 @@ export let loginUser = async ({ email, password }) => {
   console.log(response.data);
   return response.data;
 };
+
+export let logoutUser = async () => {
+  let response = await authApiInstance.get("/logout");
+  return response.data;
+};

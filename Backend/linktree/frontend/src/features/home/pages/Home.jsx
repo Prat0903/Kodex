@@ -1,11 +1,15 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useHome } from "../hooks/useHome";
 import { useEffect, useState } from "react";
+import { useAuth } from "../../auth/hooks/useAuth";
 
 const Home = () => {
   let { username } = useParams();
   let { fetchLinks, handleLinkClick } = useHome();
+  let { userLogout } = useAuth();
   let [links, setLinks] = useState([]);
+
+  let navigate = useNavigate();
 
   useEffect(() => {
     let getLinksData = async () => {
@@ -21,12 +25,30 @@ const Home = () => {
     getLinksData();
   }, [username]);
 
+  let handleLogout = async () => {
+    await userLogout();
+    alert("User logged out");
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen bg-gray-950 px-4 py-12">
       <div className="mx-auto max-w-lg">
-        <h1 className="mb-10 text-center text-3xl font-bold tracking-tight text-gray-100">
-          Links for <span className="text-indigo-400">@{username}</span>
-        </h1>
+        <div className="relative mb-10 flex items-center justify-center">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-100">
+            Links for <span className="text-indigo-400">@{username}</span>
+          </h1>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="fixed right-6 top-6 rounded-lg border border-red-500/30
+                    bg-red-500/10 px-4 py-2 text-sm font-medium text-red-400
+                      transition-colors hover:bg-red-500/20 hover:text-red-300"
+          >
+            Logout
+          </button>
+        </div>
 
         <div className="space-y-4">
           {links && links.length > 0 ? (

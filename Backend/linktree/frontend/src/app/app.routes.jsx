@@ -5,6 +5,7 @@ import Login from "../features/auth/pages/Login";
 import Register from "../features/auth/pages/Register";
 import PublicRoute from "../routes/PublicRoute";
 import ProtectedRoute from "../routes/ProtectedRoute";
+import MainLayout from "../layouts/MainLayout";
 
 let router = createBrowserRouter([
   {
@@ -28,21 +29,28 @@ let router = createBrowserRouter([
     ],
   },
   {
+    path: "/home",
     element: <ProtectedRoute />,
     children: [
       {
-        path: "/home",
-        element: <h1>Home</h1>,
+        path: "",
+        element: <MainLayout />,
+        children: [
+          {
+            path: "",
+            element: <h1>Home</h1>,
+          },
+          {
+            path: "about",
+            element: <h1>About</h1>,
+          },
+          {
+            path: ":username",
+            element: <Home />,
+          },
+        ],
       },
     ],
-  },
-  {
-    path: "/about",
-    element: <h1>About</h1>,
-  },
-  {
-    path: "/:username",
-    element: <Home />,
   },
 ]);
 

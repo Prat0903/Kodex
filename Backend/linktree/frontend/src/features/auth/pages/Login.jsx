@@ -22,7 +22,7 @@ const Login = () => {
     if (response) {
       alert("Login successful");
       reset();
-      navigate(`/${response.user.username}`);
+      navigate(`/home/${response.user.username}`);
     }
   };
 

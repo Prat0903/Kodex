@@ -1,19 +1,20 @@
 import { useState, useEffect } from "react";
-import { registerUser, loginUser } from "../services/auth.api";
+import { registerUser, loginUser, logoutUser } from "../services/auth.api";
 
 export let useAuth = () => {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-   useEffect(() => {
+  useEffect(() => {
     try {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setUser(JSON.parse(storedUser));
       }
     } catch (error) {
       console.error("Failed to parse user from localStorage:", error);
-      localStorage.removeItem("user"); // Clear corrupted data
+      localStorage.removeItem("user");
     } finally {
       setIsLoading(false);
     }
@@ -47,10 +48,16 @@ export let useAuth = () => {
     }
   };
 
-  let logout = () => {
-    setUser(null);
-    localStorage.removeItem("user");
+  let userLogout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+      localStorage.removeItem("user");
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
   };
 
-  return { user, isLoading, userRegister, userLogin, logout };
+  return { user, isLoading, userRegister, userLogin, userLogout };
 };
