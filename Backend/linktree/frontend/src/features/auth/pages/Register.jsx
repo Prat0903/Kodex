@@ -19,7 +19,7 @@ const Register = () => {
     if (response) {
       alert("User regsitered");
       reset();
-      navigate(`/home/${response.user.username}`)
+      navigate("/");
     }
   };
 

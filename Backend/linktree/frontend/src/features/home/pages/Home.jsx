@@ -2,14 +2,27 @@ import { useNavigate, useParams } from "react-router";
 import { useHome } from "../hooks/useHome";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../auth/hooks/useAuth";
+import CreateLinkModal from "./CreateLinkModal";
 
 const Home = () => {
   let { username } = useParams();
-  let { fetchLinks, handleLinkClick } = useHome();
+  let { createLink, fetchLinks, handleLinkClick } = useHome();
   let { userLogout } = useAuth();
   let [links, setLinks] = useState([]);
+  let [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   let navigate = useNavigate();
+
+  let handleCreateLink = async (data) => {
+    let response = await createLink(data);
+    console.log("response -->", response);
+
+    if (!response?.link) {
+      throw new Error("Failed to create link");
+    }
+    setLinks((prevLinks) => [response.link, ...prevLinks]);
+    return response;
+  };
 
   useEffect(() => {
     let getLinksData = async () => {
@@ -40,6 +53,7 @@ const Home = () => {
           </h1>
 
           <button
+            onClick={() => setIsCreateModalOpen(true)}
             className="fixed right-30 top-10 rounded-lg border border-blue-500/30
                     bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-400
                       transition-colors hover:bg-blue-500/20 hover:text-blue-300"
@@ -103,6 +117,12 @@ const Home = () => {
             <p className="rounded-2xl border border-gray-800 bg-gray-900 px-6 py-10 text-center text-gray-400">
               No links found for this user.
             </p>
+          )}
+          {isCreateModalOpen && (
+            <CreateLinkModal
+              onClose={() => setIsCreateModalOpen(false)}
+              onCreate={handleCreateLink}
+            />
           )}
         </div>
       </div>
