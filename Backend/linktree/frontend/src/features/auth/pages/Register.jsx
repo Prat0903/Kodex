@@ -19,6 +19,7 @@ const Register = () => {
     if (response) {
       alert("User regsitered");
       reset();
+      navigate(`/home/${response.user.username}`)
     }
   };
 
@@ -107,7 +108,7 @@ const Register = () => {
         <p className="text-center text-gray-500 text-sm mt-6">
           Already have an account?{" "}
           <button
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/")}
             className="text-[#c8f135] font-semibold hover:underline"
           >
             Sign in

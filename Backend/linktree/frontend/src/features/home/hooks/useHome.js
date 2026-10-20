@@ -1,12 +1,23 @@
-import { getLinks, linkClick } from "../services/home.api";
+import { createNewLink, getLinks, linkClick } from "../services/home.api";
 
 export let useHome = () => {
+  let createLink = async (data) => {
+    try {
+      let newLink = await createNewLink(data);
+      return newLink;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  };
+
   let fetchLinks = async ({ username }) => {
     try {
       let links = await getLinks({ username });
       return links;
     } catch (error) {
       console.log(error);
+      throw error;
     }
   };
 
@@ -16,8 +27,9 @@ export let useHome = () => {
       return response;
     } catch (error) {
       console.log(error);
+      throw error;
     }
   };
 
-  return { fetchLinks, handleLinkClick };
+  return { createLink, fetchLinks, handleLinkClick };
 };

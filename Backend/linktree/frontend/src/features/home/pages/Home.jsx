@@ -40,9 +40,17 @@ const Home = () => {
           </h1>
 
           <button
+            className="fixed right-30 top-10 rounded-lg border border-blue-500/30
+                    bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-400
+                      transition-colors hover:bg-blue-500/20 hover:text-blue-300"
+          >
+            Create New Link
+          </button>
+
+          <button
             type="button"
             onClick={handleLogout}
-            className="fixed right-6 top-6 rounded-lg border border-red-500/30
+            className="fixed right-6 top-10 rounded-lg border border-red-500/30
                     bg-red-500/10 px-4 py-2 text-sm font-medium text-red-400
                       transition-colors hover:bg-red-500/20 hover:text-red-300"
           >
